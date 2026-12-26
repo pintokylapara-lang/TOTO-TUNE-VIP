@@ -1,0 +1,14 @@
+name: windows-vst3
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build
+      - run: cmake --build build --config Release --parallel
+      - run: ./build/Release/tt_test.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TotoTune-VST3
+          path: build/TotoTune_artefacts/Release/VST3
